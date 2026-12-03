@@ -1,0 +1,47 @@
+{
+  "name": "n8n-nodes-jaicrm",
+  "version": "0.1.0",
+  "description": "JAI CRM for n8n: start flows when something happens in JAI CRM, and add or change records from any flow.",
+  "keywords": [
+    "n8n-community-node-package",
+    "jai crm",
+    "crm",
+    "india",
+    "gst"
+  ],
+  "license": "MIT",
+  "homepage": "https://www.jaicrm.ai/documentation/integrations/n8n/",
+  "author": {
+    "name": "Brand Beavers"
+  },
+  "main": "dist/nodes/JaiCrm/JaiCrm.node.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && cp nodes/JaiCrm/jaicrm.svg dist/nodes/JaiCrm/ && cp nodes/JaiCrmTrigger/jaicrm.svg dist/nodes/JaiCrmTrigger/",
+    "lint": "eslint nodes credentials package.json"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/JaiCrmApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/JaiCrm/JaiCrm.node.js",
+      "dist/nodes/JaiCrmTrigger/JaiCrmTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "*",
+    "typescript": "~5.6.0",
+    "@types/node": "^20.0.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brandbeavers/n8n-nodes-jaicrm.git"
+  }
+}
