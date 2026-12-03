@@ -11,6 +11,8 @@ JAI CRM for [n8n](https://n8n.io): start flows when something happens in JAI CRM
 
 In n8n, open **Settings › Community nodes**, choose **Install**, and enter `n8n-nodes-jaicrm`.
 
+n8n is still reviewing this add-on. Until it is approved, n8n 3 on your own server installs it only with `N8N_UNVERIFIED_PACKAGES_ENABLED=true` set on the n8n server. On n8n's own cloud, use the HTTP Request step as the [help page](https://www.jaicrm.ai/documentation/integrations/n8n/) shows.
+
 ## Connecting
 
 1. In JAI CRM, open **Settings › Integrations › Automation apps** and press **Connect** on n8n.
