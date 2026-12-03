@@ -1,16 +1,24 @@
-# n8n-nodes-jaicrm (work in progress, 3 Dec 2026)
+# n8n-nodes-jaicrm
 
-JAI CRM for n8n: plan part 2 in `specs/automation-apps/PLAN.md`.
+JAI CRM for [n8n](https://n8n.io): start flows when something happens in JAI CRM, and add or change records from any flow.
 
-Built so far:
-- `credentials/JaiCrmApi.credentials.ts`: the address and the key from Settings › Integrations › Automation apps › Connect n8n. Its test calls `GET /api/automation/me`.
-- `nodes/JaiCrmTrigger`: starts a flow from any event the key may hear. Turning the flow on calls `POST /api/automation/hooks`, turning it off calls `DELETE`. Every delivery's `X-BB-Signature-256` is checked, and one older than 5 minutes is refused.
+> Work in progress: not yet published to npm.
 
-Still to do before publishing:
-- The action node: add a lead or customer, add or change any record, find records, add a task, follow-up or note, make a draft document, move a deal, attach a file.
-- Move to its own public GitHub repository (MIT), scaffolded with n8n's `n8n-node` tool, and pass its linter with no run-time dependencies.
-- Publish to npm from GitHub Actions with provenance (n8n requires this for verification from 1 May 2026).
-- Test against a throwaway n8n in Docker on the Hostinger test server.
-- Submit for verification on the n8n Creator Portal. Until n8n verifies it, it works only on self-hosted n8n.
+## What it does
 
-The GitHub repository, the npm account and the Creator Portal are Govind's to open; nothing is published.
+- **JAI CRM Trigger** starts a flow when something happens in JAI CRM, such as a lead added, a deal won or an invoice paid. Only the events your key may hear are offered. Every delivery is signed, and the trigger checks the signature and refuses anything older than five minutes.
+- **JAI CRM** adds, changes, gets and finds leads, customers, deals, tasks and companies, and adds notes to them.
+
+## Connecting
+
+1. In JAI CRM, open **Settings › Integrations › Automation apps** and press **Connect** on n8n.
+2. Choose what n8n may do, then copy the address and the key JAI CRM shows (once).
+3. In n8n, create a **JAI CRM API** credential with that address and key.
+
+The key works as the person who connected it, never beyond what they chose. It can never delete records, take or refund payments, or change roles, billing or keys.
+
+Help: <https://www.jaicrm.ai/documentation/integrations/n8n/>
+
+## Licence
+
+MIT
