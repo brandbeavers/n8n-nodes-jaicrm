@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-jaicrm",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "JAI CRM for n8n: start flows when something happens in JAI CRM, and add or change records from any flow.",
   "keywords": [
     "n8n-community-node-package",

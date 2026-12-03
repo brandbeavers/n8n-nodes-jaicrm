@@ -1,5 +1,6 @@
 # Publishes to npm when a version tag (v0.1.1) is pushed. Uses npm trusted publishing:
 # GitHub proves who it is to npm, so no npm token is stored anywhere. Provenance is added automatically.
+# The version is staged: it goes public only after the npm account owner approves it with two-step sign-in.
 name: Publish
 on:
   push:
@@ -20,4 +21,4 @@ jobs:
       - run: npm install -g npm@latest
       - run: npm install --no-audit --no-fund --ignore-scripts
       - run: npm run build
-      - run: npm publish --access public
+      - run: npm stage publish --access public
