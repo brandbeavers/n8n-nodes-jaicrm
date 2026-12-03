@@ -2,12 +2,14 @@
 
 JAI CRM for [n8n](https://n8n.io): start flows when something happens in JAI CRM, and add or change records from any flow.
 
-> Work in progress: not yet published to npm.
-
 ## What it does
 
 - **JAI CRM Trigger** starts a flow when something happens in JAI CRM, such as a lead added, a deal won or an invoice paid. Only the events your key may hear are offered. Every delivery is signed, and the trigger checks the signature and refuses anything older than five minutes.
 - **JAI CRM** adds, changes, gets and finds leads, customers, deals, tasks and companies, and adds notes to them.
+
+## Installing
+
+In n8n, open **Settings › Community nodes**, choose **Install**, and enter `n8n-nodes-jaicrm`.
 
 ## Connecting
 
